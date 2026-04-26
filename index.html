@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Página oficial do livro A vida filosófica, de Thiago Carvalho. Uma obra sobre filosofia como modo de vida, diário filosófico, lucidez, autenticidade e exercício de si." />
+  <meta name="theme-color" content="#21070a" />
+  <title>A vida filosófica | Thiago Carvalho</title>
+
+  <style>
+    :root {
+      --bg: #120407;
+      --bg-2: #21070a;
+      --card: rgba(255,255,255,.08);
+      --card-strong: rgba(255,255,255,.13);
+      --text: #fff8e8;
+      --muted: #d9c7aa;
+      --gold: #f4d891;
+      --gold-2: #b6792d;
+      --wine: #631723;
+      --orange: #b25623;
+      --shadow: 0 26px 80px rgba(0,0,0,.42);
+      --radius: 28px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(244, 216, 145, .16), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(178, 86, 35, .23), transparent 34%),
+        linear-gradient(135deg, #100306 0%, #21070a 42%, #090306 100%);
+      overflow-x: hidden;
+    }
+
+    body.light {
+      --bg: #fff6e8;
+      --bg-2: #f7ead6;
+      --card: rgba(54, 17, 20, .08);
+      --card-strong: rgba(54, 17, 20, .13);
+      --text: #2a090d;
+      --muted: #6a4a35;
+      --gold: #8a561b;
+      --gold-2: #a6651e;
+      --wine: #842137;
+      --shadow: 0 22px 70px rgba(92, 40, 18, .20);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(182, 121, 45, .18), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(178, 86, 35, .16), transparent 34%),
+        linear-gradient(135deg, #fff7ec 0%, #f7ead6 55%, #fffaf2 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: .16;
+      mix-blend-mode: overlay;
+      z-index: 0;
+      background-image:
+        linear-gradient(0deg, rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, #000, transparent 80%);
+    }
+
+    .shape {
+      position: fixed;
+      z-index: 0;
+      filter: blur(.2px);
+      opacity: .58;
+      transform: rotate(var(--r));
+      pointer-events: none;
+    }
+
+    .shape.one {
+      width: 420px;
+      height: 420px;
+      right: -130px;
+      top: 72px;
+      background: linear-gradient(140deg, rgba(244,216,145,.12), rgba(178,86,35,.7));
+      clip-path: polygon(0 0, 100% 26%, 63% 100%, 13% 74%);
+      --r: 18deg;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .shape.two {
+      width: 360px;
+      height: 360px;
+      left: -110px;
+      bottom: 50px;
+      background: linear-gradient(140deg, rgba(132,33,55,.7), rgba(244,216,145,.11));
+      clip-path: polygon(18% 0, 100% 0, 70% 100%, 0 64%);
+      --r: -22deg;
+      animation: drift 17s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0) rotate(var(--r)); }
+      to { transform: translateY(32px) rotate(calc(var(--r) + 8deg)); }
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--orange));
+      z-index: 30;
+      box-shadow: 0 0 18px rgba(244,216,145,.6);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      backdrop-filter: blur(18px);
+      background: rgba(18, 4, 7, .58);
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    body.light header {
+      background: rgba(255, 246, 232, .68);
+      border-bottom: 1px solid rgba(42, 9, 13, .10);
+    }
+
+    nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--orange), var(--wine));
+      box-shadow: 0 14px 36px rgba(178,86,35,.38);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mark::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 52px;
+      background: rgba(255,255,255,.25);
+      transform: rotate(28deg);
+      left: 8px;
+      top: -8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      transition: color .25s ease, transform .25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button, .btn {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--text);
+      transition: transform .22s ease, background .22s ease;
+    }
+
+    body.light .icon-btn {
+      border-color: rgba(42,9,13,.12);
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      background: var(--card-strong);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+      white-space: nowrap;
+    }
+
+    .btn.primary {
+      color: #21070a;
+      background: linear-gradient(135deg, var(--gold), #f0b557);
+      box-shadow: 0 18px 38px rgba(244,216,145,.22);
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: var(--text);
+    }
+
+    body.light .btn.secondary {
+      background: rgba(42,9,13,.06);
+      border-color: rgba(42,9,13,.13);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 48px rgba(0,0,0,.22);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 84px 22px;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: 1.02fr .78fr;
+      gap: 54px;
+      align-items: center;
+      padding-top: 70px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(244,216,145,.10);
+      border: 1px solid rgba(244,216,145,.20);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 8px rgba(244,216,145,.12);
+      animation: pulse 1.9s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(244,216,145,.28); }
+      70% { box-shadow: 0 0 0 12px rgba(244,216,145,0); }
+      100% { box-shadow: 0 0 0 0 rgba(244,216,145,0); }
+    }
+
+    h1 {
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: .92;
+      letter-spacing: -.07em;
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff7dd 0%, var(--gold) 38%, #d97835 78%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    body.light .gradient-text {
+      background: linear-gradient(135deg, #2a090d 0%, #8a561b 42%, #b25623 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.65;
+      max-width: 710px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 690px;
+    }
+
+    .mini {
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.11);
+      color: var(--muted);
+    }
+
+    body.light .mini {
+      border-color: rgba(42,9,13,.10);
+    }
+
+    .mini strong {
+      display: block;
+      color: var(--text);
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .book-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+    }
+
+    .book {
+      width: min(360px, 86vw);
+      aspect-ratio: 7 / 10.6;
+      border-radius: 24px;
+      padding: 34px;
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.08), transparent 28%),
+        linear-gradient(145deg, #190508 0%, #3a0d14 43%, #120408 100%);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(244,216,145,.18);
+      position: relative;
+      overflow: hidden;
+      transform: rotateY(-11deg) rotateX(4deg);
+      transition: transform .35s ease;
+    }
+
+    .book:hover {
+      transform: rotateY(-4deg) rotateX(2deg) translateY(-8px);
+    }
+
+    .book::before,
+    .book::after {
+      content: "";
+      position: absolute;
+      inset: auto;
+      background: var(--orange);
+      opacity: .86;
+      clip-path: polygon(0 0, 100% 30%, 72% 100%, 0 70%);
+    }
+
+    .book::before {
+      width: 230px;
+      height: 230px;
+      right: -82px;
+      top: 140px;
+      background: #b76c2e;
+    }
+
+    .book::after {
+      width: 290px;
+      height: 290px;
+      left: -98px;
+      bottom: -78px;
+      background: #8a2a16;
+    }
+
+    .book-angle {
+      position: absolute;
+      width: 220px;
+      height: 210px;
+      right: -44px;
+      top: -62px;
+      background: rgba(121,28,43,.78);
+      clip-path: polygon(0 0, 100% 0, 60% 100%);
+    }
+
+    .book-content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .book h2 {
+      font-size: clamp(44px, 5vw, 66px);
+      line-height: 1;
+      letter-spacing: -.06em;
+      color: #ffe8b0;
+      margin-bottom: 24px;
+    }
+
+    .book-line {
+      width: 74px;
+      height: 3px;
+      background: #be7732;
+      margin-bottom: 24px;
+    }
+
+    .book-author {
+      font-size: 16px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #ffebc0;
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: 22px;
+      right: 0;
+      width: 230px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255, 248, 232, .10);
+      border: 1px solid rgba(244,216,145,.22);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      color: var(--muted);
+      animation: bob 4.6s ease-in-out infinite;
+    }
+
+    .floating-card strong {
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .section-head {
+      max-width: 780px;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(34px, 4.2vw, 58px);
+      letter-spacing: -.055em;
+      line-height: 1.02;
+      margin-bottom: 16px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.11);
+      box-shadow: 0 18px 60px rgba(0,0,0,.12);
+      transition: transform .28s ease, background .28s ease, border-color .28s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.light .card {
+      border-color: rgba(42,9,13,.10);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -80px auto;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(244,216,145,.10);
+      opacity: 0;
+      transition: opacity .28s ease, transform .28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      background: var(--card-strong);
+      border-color: rgba(244,216,145,.26);
+    }
+
+    .card:hover::after {
+      opacity: 1;
+      transform: translate(-20px, -16px);
+    }
+
+    .num {
+      color: var(--gold);
+      font-weight: 900;
+      margin-bottom: 18px;
+      letter-spacing: .08em;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      letter-spacing: -.025em;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .quote {
+      padding: 38px;
+      border-radius: 34px;
+      background:
+        linear-gradient(135deg, rgba(244,216,145,.16), rgba(255,255,255,.06)),
+        linear-gradient(135deg, rgba(99,23,35,.5), rgba(178,86,35,.15));
+      border: 1px solid rgba(244,216,145,.20);
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+    }
+
+    .quote p {
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.28;
+      letter-spacing: -.04em;
+      max-width: 950px;
+    }
+
+    .quote span {
+      display: block;
+      margin-top: 20px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .interactive-panel {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab {
+      text-align: left;
+      padding: 20px;
+      border-radius: 22px;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.10);
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    body.light .tab {
+      border-color: rgba(42,9,13,.10);
+    }
+
+    .tab strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+    }
+
+    .tab small {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .tab.active,
+    .tab:hover {
+      transform: translateX(5px);
+      background: rgba(244,216,145,.12);
+      border-color: rgba(244,216,145,.34);
+    }
+
+    .tab-content {
+      min-height: 100%;
+      padding: 34px;
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid rgba(244,216,145,.18);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-content .big {
+      font-size: clamp(30px, 4vw, 52px);
+      letter-spacing: -.055em;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .tab-content p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .tag {
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(244,216,145,.10);
+      border: 1px solid rgba(244,216,145,.16);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .author {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .portrait {
+      min-height: 420px;
+      border-radius: 36px;
+      background:
+        radial-gradient(circle at 50% 32%, rgba(244,216,145,.20), transparent 28%),
+        linear-gradient(145deg, rgba(244,216,145,.12), rgba(99,23,35,.35)),
+        linear-gradient(135deg, #25080d, #0f0305);
+      border: 1px solid rgba(244,216,145,.18);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.light .portrait {
+      background:
+        radial-gradient(circle at 50% 32%, rgba(182,121,45,.22), transparent 28%),
+        linear-gradient(145deg, rgba(244,216,145,.18), rgba(99,23,35,.12)),
+        linear-gradient(135deg, #fff6e8, #f6dfbd);
+    }
+
+    .portrait::before {
+      content: "TC";
+      font-size: 96px;
+      font-weight: 950;
+      letter-spacing: -.09em;
+      color: var(--gold);
+      opacity: .92;
+    }
+
+    .portrait::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -120px;
+      bottom: -90px;
+      background: var(--orange);
+      clip-path: polygon(0 0, 100% 24%, 72% 100%, 12% 80%);
+      opacity: .7;
+    }
+
+    .author-copy {
+      padding: 38px;
+      border-radius: 36px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.11);
+    }
+
+    body.light .author-copy {
+      border-color: rgba(42,9,13,.10);
+    }
+
+    .author-copy h2 {
+      font-size: clamp(34px, 4vw, 56px);
+      letter-spacing: -.055em;
+      line-height: 1.02;
+      margin-bottom: 18px;
+    }
+
+    .author-copy p {
+      color: var(--muted);
+      line-height: 1.78;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    body.light .faq-item {
+      border-color: rgba(42,9,13,.10);
+    }
+
+    .faq-q {
+      width: 100%;
+      min-height: 62px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+      color: var(--text);
+      background: transparent;
+      font-weight: 850;
+      text-align: left;
+    }
+
+    .faq-q span:last-child {
+      color: var(--gold);
+      font-size: 24px;
+      transition: transform .25s ease;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .28s ease;
+    }
+
+    .faq-a p {
+      padding: 0 22px 20px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+    }
+
+    .faq-item.open .faq-q span:last-child {
+      transform: rotate(45deg);
+    }
+
+    .cta {
+      padding: 44px;
+      border-radius: 38px;
+      background:
+        linear-gradient(135deg, rgba(244,216,145,.20), rgba(178,86,35,.16)),
+        linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      border: 1px solid rgba(244,216,145,.22);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .cta h2 {
+      font-size: clamp(34px, 4.2vw, 58px);
+      letter-spacing: -.055em;
+      line-height: 1.02;
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 18px;
+      max-width: 720px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 240px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(24px);
+      opacity: 0;
+      background: rgba(18,4,7,.92);
+      color: #fff8e8;
+      border: 1px solid rgba(244,216,145,.22);
+      padding: 14px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      z-index: 40;
+      transition: opacity .25s ease, transform .25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .float-buy {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 26;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      padding: 30px 22px 80px;
+    }
+
+    body.light footer {
+      border-color: rgba(42,9,13,.10);
+    }
+
+    footer .inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 940px) {
+      .hero,
+      .interactive-panel,
+      .author,
+      .cta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 48px;
+      }
+
+      .floating-card {
+        right: 24px;
+      }
+
+      .grid.three,
+      .grid.two {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-actions {
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+      }
+
+      nav {
+        padding: 12px 16px;
+      }
+
+      section {
+        padding: 64px 16px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .floating-card {
+        position: relative;
+        width: 100%;
+        right: auto;
+        bottom: auto;
+        margin-top: 18px;
+      }
+
+      .book {
+        transform: none;
+      }
+
+      .quote,
+      .author-copy,
+      .cta,
+      .tab-content {
+        padding: 26px;
+        border-radius: 28px;
+      }
+
+      .float-buy {
+        display: inline-flex;
+        right: 14px;
+        left: 14px;
+        width: auto;
+      }
+
+      footer {
+        padding-bottom: 96px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="grain"></div>
+  <div class="shape one"></div>
+  <div class="shape two"></div>
+
+  <header>
+    <nav aria-label="Navegação principal">
+      <a href="#inicio" class="brand" aria-label="Ir para o início">
+        <span class="mark" aria-hidden="true"></span>
+        <span>A vida filosófica</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#livro">Livro</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#autor">Autor</a>
+        <a href="#duvidas">Dúvidas</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Alternar tema">☼</button>
+        <a class="btn primary" href="https://go.hotmart.com/A105559563E" target="_blank" rel="noopener noreferrer">Comprar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="reveal">
+        <div class="eyebrow"><span class="pulse"></span> Livro digital • Filosofia existencial</div>
+        <h1><span class="gradient-text">A vida filosófica</span></h1>
+        <p class="lead">
+          Uma obra para quem deseja transformar o pensamento em prática de vida. O livro aproxima filosofia,
+          escrita de si, diário filosófico, lucidez e autenticidade em um percurso inspirado por Gracián,
+          Schopenhauer e Nietzsche.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="https://pay.hotmart.com/A105559563E" target="_blank" rel="noopener noreferrer">Ir para pagamento →</a>
+          <a class="btn secondary" href="https://go.hotmart.com/A105559563E?dp=1" target="_blank" rel="noopener noreferrer">Ver página do produto</a>
+          <button class="btn secondary" id="copyLink">Copiar link de vendas</button>
+        </div>
+
+        <div class="meta-row" aria-label="Informações rápidas do livro">
+          <div class="mini"><strong>2026</strong>1ª edição</div>
+          <div class="mini"><strong>327</strong>páginas no arquivo original</div>
+          <div class="mini"><strong>3 eixos</strong>prudência, contemplação e criação</div>
+        </div>
+      </div>
+
+      <div class="book-wrap reveal" aria-label="Capa estilizada do livro">
+        <div class="book">
+          <div class="book-angle"></div>
+          <div class="book-content">
+            <h2>A vida<br>filosófica</h2>
+            <div class="book-line"></div>
+            <div class="book-author">Thiago Carvalho</div>
+          </div>
+        </div>
+        <div class="floating-card">
+          <strong>Não é só estudar filosofia.</strong>
+          É aprender a viver com mais consciência, forma e presença.
+        </div>
+      </div>
+    </section>
+
+    <section id="livro">
+      <div class="section-head reveal">
+        <h2>Uma filosofia que volta para a vida.</h2>
+        <p>
+          A proposta central do livro é simples e profunda: filosofar não deve ser apenas comentar ideias,
+          mas reorientar o modo como uma pessoa sente, pensa, decide e interpreta a própria existência.
+        </p>
+      </div>
+
+      <div class="grid three">
+        <article class="card reveal">
+          <div class="num">01</div>
+          <h3>Diário filosófico</h3>
+          <p>
+            A escrita aparece como laboratório de si: um espaço onde o sujeito observa suas reações,
+            organiza seus afetos e transforma experiência em reflexão.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="num">02</div>
+          <h3>Lucidez cotidiana</h3>
+          <p>
+            O cotidiano deixa de ser banal. Cada gesto, conflito e decisão passa a ser matéria para uma
+            vida mais consciente e menos automática.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="num">03</div>
+          <h3>Autenticidade</h3>
+          <p>
+            A autenticidade não é tratada como slogan, mas como exercício: dar forma à própria existência
+            sem se perder na repetição social.
+          </p>
+        </article>
+      </div>
+
+      <div class="quote reveal">
+        <p>“Viver filosoficamente é transformar o simples existir em experiência pensada.”</p>
+        <span>
+          Uma frase-síntese desta página, criada a partir do espírito da obra: filosofia como exercício,
+          escrita, disciplina da atenção e criação de sentido.
+        </span>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="section-head reveal">
+        <h2>Escolha uma chave de leitura.</h2>
+        <p>
+          A página é interativa: clique em cada eixo abaixo para compreender como a obra articula três
+          modos de viver filosoficamente.
+        </p>
+      </div>
+
+      <div class="interactive-panel reveal">
+        <div class="tabs" role="tablist" aria-label="Eixos filosóficos">
+          <button class="tab active" data-tab="prudencia" role="tab">
+            <strong>Gracián</strong>
+            <small>Prudência, estilo, discernimento e atenção ao jogo social.</small>
+          </button>
+          <button class="tab" data-tab="contemplacao" role="tab">
+            <strong>Schopenhauer</strong>
+            <small>Contemplação, sofrimento, renúncia e serenidade diante do querer.</small>
+          </button>
+          <button class="tab" data-tab="criacao" role="tab">
+            <strong>Nietzsche</strong>
+            <small>Criação de si, transvaloração, afirmação da vida e coragem trágica.</small>
+          </button>
+        </div>
+
+        <div class="tab-content" id="tabContent">
+          <div class="big">Prudência como arte de presença.</div>
+          <p>
+            Em Gracián, a vida filosófica se aproxima de uma inteligência prática: observar, medir,
+            discernir e agir com elegância diante das ambiguidades humanas.
+          </p>
+          <p>
+            O diário filosófico, nesse eixo, funciona como oficina de prudência: permite reconhecer erros,
+            refinar o juízo e aprender a mover-se no mundo sem ingenuidade.
+          </p>
+          <div class="tag-row">
+            <span class="tag">prudência</span>
+            <span class="tag">discernimento</span>
+            <span class="tag">estilo de vida</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="autor">
+      <div class="author reveal">
+        <div class="portrait" aria-label="Monograma de Thiago Carvalho"></div>
+
+        <div class="author-copy">
+          <div class="eyebrow"><span class="pulse"></span> Sobre o autor</div>
+          <h2>Thiago Carvalho de Souza</h2>
+          <p>
+            Thiago Carvalho de Souza é psicólogo clínico, com atuação marcada por uma abordagem
+            existencial-humanista. Sua escrita nasce do encontro entre filosofia, psicologia, experiência
+            interior e investigação sobre a autenticidade.
+          </p>
+          <p>
+            Em sua trajetória, o autor se interessa por temas como crise existencial, identidade, projeto
+            de vida, angústia, autoestima e construção de sentido. Essa sensibilidade aparece no livro:
+            a filosofia não é apresentada como ornamentação intelectual, mas como uma forma de atravessar
+            a vida com mais lucidez.
+          </p>
+          <p>
+            A obra também dialoga com sua produção anterior em filosofia e psicologia, reforçando uma
+            marca autoral: pensar a existência concreta, suas dores, máscaras, impasses e possibilidades
+            de transformação.
+          </p>
+
+          <div class="tag-row">
+            <span class="tag">psicologia</span>
+            <span class="tag">existencialismo</span>
+            <span class="tag">filosofia prática</span>
+            <span class="tag">escrita de si</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="para-quem">
+      <div class="section-head reveal">
+        <h2>Para quem é este livro?</h2>
+        <p>
+          Uma leitura indicada para quem não quer consumir filosofia como acúmulo de nomes, mas como
+          provocação íntima, exercício de clareza e formação de uma postura diante do mundo.
+        </p>
+      </div>
+
+      <div class="grid two">
+        <article class="card reveal">
+          <h3>Para leitores inquietos</h3>
+          <p>
+            Pessoas que sentem que viver no automático já não basta e desejam compreender melhor seus
+            afetos, escolhas, contradições e desejos.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h3>Para estudantes de filosofia e psicologia</h3>
+          <p>
+            O texto aproxima autores clássicos de uma preocupação concreta: como o pensamento pode
+            transformar o modo de existir?
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h3>Para quem escreve diários</h3>
+          <p>
+            A obra oferece uma base filosófica para transformar o diário em ferramenta de autoconhecimento,
+            análise e criação de sentido.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h3>Para quem busca autenticidade</h3>
+          <p>
+            Não como frase pronta, mas como tarefa: pensar a própria vida, enfrentar máscaras e construir
+            uma relação mais honesta com a existência.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="duvidas">
+      <div class="section-head reveal">
+        <h2>Dúvidas rápidas.</h2>
+        <p>
+          Informações organizadas para facilitar a decisão de compra e a navegação até a Hotmart.
+        </p>
+      </div>
+
+      <div class="accordion reveal">
+        <div class="faq-item open">
+          <button class="faq-q">
+            <span>O livro é apenas teórico?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            <p>Não. A proposta é unir reflexão filosófica e vida concreta, especialmente por meio da ideia de diário filosófico, escrita de si, lucidez cotidiana e exercício existencial.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>Onde posso ver mais detalhes do produto?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            <p>Clique em “Ver página do produto” para abrir a apresentação na Hotmart. O botão “Ir para pagamento” leva diretamente ao checkout.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>Posso usar esta página em GitHub Pages ou Render?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            <p>Sim. Esta página foi criada como arquivo único: HTML, CSS e JavaScript estão no mesmo documento. Basta publicar o arquivo como index.html.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comprar">
+      <div class="cta reveal">
+        <div>
+          <h2>Comece a leitura pela pergunta essencial.</h2>
+          <p>
+            O que significa viver filosoficamente? A resposta não aparece como fórmula, mas como caminho:
+            pensar, escrever, observar, corrigir-se, criar forma e permanecer desperto diante da própria vida.
+          </p>
+        </div>
+
+        <div class="cta-actions">
+          <a class="btn primary" href="https://pay.hotmart.com/A105559563E" target="_blank" rel="noopener noreferrer">Comprar agora</a>
+          <a class="btn secondary" href="https://go.hotmart.com/A105559563E" target="_blank" rel="noopener noreferrer">Link de vendas</a>
+          <a class="btn secondary" href="https://go.hotmart.com/A105559563E?dp=1" target="_blank" rel="noopener noreferrer">Página do produto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="btn primary float-buy" href="https://pay.hotmart.com/A105559563E" target="_blank" rel="noopener noreferrer">Comprar o livro</a>
+
+  <footer>
+    <div class="inner">
+      <p>© 2026 • A vida filosófica • Thiago Carvalho de Souza</p>
+      <p>Página estática em arquivo único, pronta para GitHub Pages, Render ou hospedagem simples.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Link de vendas copiado.</div>
+
+  <script>
+    const progress = document.getElementById("progress");
+    const themeToggle = document.getElementById("themeToggle");
+    const copyLink = document.getElementById("copyLink");
+    const toast = document.getElementById("toast");
+    const tabButtons = document.querySelectorAll(".tab");
+    const tabContent = document.getElementById("tabContent");
+    const faqItems = document.querySelectorAll(".faq-item");
+    const reveals = document.querySelectorAll(".reveal");
+
+    const tabData = {
+      prudencia: {
+        title: "Prudência como arte de presença.",
+        paragraphs: [
+          "Em Gracián, a vida filosófica se aproxima de uma inteligência prática: observar, medir, discernir e agir com elegância diante das ambiguidades humanas.",
+          "O diário filosófico, nesse eixo, funciona como oficina de prudência: permite reconhecer erros, refinar o juízo e aprender a mover-se no mundo sem ingenuidade."
+        ],
+        tags: ["prudência", "discernimento", "estilo de vida"]
+      },
+      contemplacao: {
+        title: "Contemplação como serenidade diante do querer.",
+        paragraphs: [
+          "Em Schopenhauer, a existência é atravessada pelo desejo, pela falta e pelo sofrimento. Filosofar significa criar distância em relação ao impulso que nos arrasta.",
+          "O diário filosófico se torna prática de observação: escrever ajuda a transformar dor e desejo em objeto de compreensão, permitindo uma serenidade mais lúcida."
+        ],
+        tags: ["sofrimento", "contemplação", "desapego"]
+      },
+      criacao: {
+        title: "Criação de si como coragem filosófica.",
+        paragraphs: [
+          "Em Nietzsche, a vida filosófica não é fuga do mundo, mas afirmação criadora. O sujeito não apenas descobre quem é: ele se forma, se interpreta e se supera.",
+          "O diário se torna laboratório de experiências: um lugar para testar perspectivas, criar valores e transformar a vida em obra em andamento."
+        ],
+        tags: ["afirmação", "transvaloração", "criação de si"]
+      }
+    };
+
+    function updateProgress() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      progress.style.width = pct + "%";
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      themeToggle.textContent = document.body.classList.contains("light") ? "☾" : "☼";
+    });
+
+    copyLink.addEventListener("click", async () => {
+      const link = "https://go.hotmart.com/A105559563E";
+      try {
+        await navigator.clipboard.writeText(link);
+        showToast("Link de vendas copiado.");
+      } catch (error) {
+        showToast(link);
+      }
+    });
+
+    tabButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        tabButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const data = tabData[button.dataset.tab];
+        tabContent.innerHTML = `
+          <div class="big">${data.title}</div>
+          ${data.paragraphs.map(p => `<p>${p}</p>`).join("")}
+          <div class="tag-row">
+            ${data.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
+          </div>
+        `;
+      });
+    });
+
+    faqItems.forEach(item => {
+      const button = item.querySelector(".faq-q");
+      button.addEventListener("click", () => {
+        item.classList.toggle("open");
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: .12 });
+
+    reveals.forEach(el => observer.observe(el));
+    window.addEventListener("scroll", updateProgress);
+    updateProgress();
+  </script>
+</body>
+</html>
